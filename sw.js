@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "bmk-caisse-pwa-v1";
+const CACHE_NAME = "bmk-final-v1";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -31,7 +31,10 @@ self.addEventListener("activate", (event) => {
     caches.keys()
       .then((cacheNames) => Promise.all(
         cacheNames
-          .filter((cacheName) => cacheName.startsWith("bmk-caisse-pwa-") && cacheName !== CACHE_NAME)
+          .filter((cacheName) =>
+            cacheName !== CACHE_NAME &&
+            (cacheName.startsWith("bmk-caisse-pwa-") || cacheName.startsWith("bmk-final-"))
+          )
           .map((cacheName) => caches.delete(cacheName))
       ))
       .then(() => self.clients.claim())
